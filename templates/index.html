@@ -5,22 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Get Weather Conditions</title>
     <link
-      href="{{ url_for('static', filename='style/style.css') }}"
+      href="{{ url_for('static', filename='styles/style.css') }}"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <h1>Get Weather Conditions</h1>
+    <div class="container">
+      <h1>Weather Finder 🌤️</h1>
 
-    <form action="/weather" method="get">
-      <input
-        type="text"
-        name="city"
-        id="city"
-        placeholder="Enter City name"
-        required
-      />
-      <button type="submit">Submit</button>
-    </form>
+      <form action="/weather" method="get">
+        <input
+          type="text"
+          name="city"
+          id="city"
+          placeholder="Enter City name"
+          required
+        />
+        <button type="submit">Get Weather</button>
+      </form>
+    </div>
   </body>
 </html>

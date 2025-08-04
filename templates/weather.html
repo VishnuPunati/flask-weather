@@ -5,16 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{{ title }} Weather</title>
     <link
-      href="{{ url_for('static', filename='style/style.css') }}"
+      href="{{ url_for('static', filename='styles/style.css') }}"
       rel="stylesheet"
     />
   </head>
 
-  <body>
+  <body class="{{ status.lower() }}">
+    <!-- 🌦️ Animated Elements based on Weather -->
+    <div class="weather-animation">
+      {% if status.lower() == 'rain' %}
+      <div class="rain"></div>
+      {% elif status.lower() == 'clouds' %}
+      <div class="cloud"></div>
+      <div class="cloud cloud-2"></div>
+      {% elif status.lower() == 'snow' %}
+      <div class="snow"></div>
+      {% endif %}
+    </div>
+
     <h1>{{ title }} Weather</h1>
 
-    <p>{{ status }} and {{ temp }} &deg;</p>
-    <p>Feels like {{ feels_like }} &deg;</p>
+    <p>{{ status }} and {{ temp }} &deg;C</p>
+    <p>Feels like {{ feels_like }} &deg;C</p>
 
     <form action="/weather" method="get">
       <input type="text" name="city" id="city" placeholder="Enter City name" />
